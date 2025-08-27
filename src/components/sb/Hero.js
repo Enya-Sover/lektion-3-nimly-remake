@@ -6,7 +6,7 @@ import { useState } from "react";
 
 export default function Hero({ blok }) {
 
-    const heroClasses = `h-[50vh] bg-amber-400/25 p-10 bg-cover flex flex-col justify-between bg-fixed`;
+    const heroClasses = `h-[85vh] bg-amber-400/25 p-10 bg-cover flex flex-col justify-between bg-fixed`;
     const colorMap = {
         red: "text-red-500",
         blue: "text-blue-500",
@@ -36,7 +36,7 @@ export default function Hero({ blok }) {
             backgroundImage: `url(${blok?.background_image?.filename})`
         }}>
             <div className="flex justify-between">
-                <h1 className={`font-poppins font-extrabold ${colorMap[blok.text_color]} ${sizeMap[blok.text_size]}`}>
+                <h1 className={`font-poppins font-extrabold mt-10 ${colorMap[blok.text_color]} ${sizeMap[blok.text_size]}`}>
                     {blok.title}
                 </h1>
                 <section className="flex flex-col items-end ">
