@@ -3,23 +3,21 @@ import ServerComponent from "./ServerComponent";
 
 export default function Feature({ blok }) {
   return (
-    <div
+    <section
       {...storyblokEditable(blok)}
-      className="feature shadow-md p-4 rounded-md w-75"
+      className="feature shadow-md p-15 rounded-md m-20 bg-amber-100 flex  "
     >
-      <img
-        src={`https://picsum.photos/250/250?random=${blok._uid}`}
-        alt={blok.name}
-        className="w-full aspect-square object-cover rounded-md"
-      />
-      <h2 className="text-2xl font-bold">{blok.name}</h2>
-      <p className="text-gray-600">{blok.description}</p>
-      <div className="flex flex-col gap-2">
-        {blok?.cta?.map((nestedBlok) => (
-          <ServerComponent blok={nestedBlok} key={nestedBlok._uid} />
-        ))}
-      </div>
 
-    </div>
+        <div >
+          <p className="text-green-400 text-base">{blok.headline}</p>
+          <p className="text-green-800 font-extrabold text-2xl">{blok.title}</p>
+          <p className="text-green-900 text-base">{blok.description}</p>
+        </div>
+
+        <img className="w-50 h-50 ml-35" src={`${blok.image.filename}`} alt="Oops här saknas det en bild"></img>
+
+    </section>
+
+
   );
 }

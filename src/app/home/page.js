@@ -9,10 +9,10 @@ export default async function Home() {
     </div>
   );
 }
-
+const version = process.env.NODE_ENV !== "production" ? "draft" : "published";
 export async function fetchData() {
   const storyblokApi = getStoryblokApi();
   return await storyblokApi.get("cdn/stories/home", {
-    version: "draft",
+    version: version,
   });
 }
